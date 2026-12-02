@@ -58,9 +58,11 @@ come from an isolated demonstration journal and be reviewed before publication.
 
 Document app behavior and actual control labels; do not copy internal handoffs
 or another application's prose. Update the edition note when changing feature
-coverage. The current guide covers features introduced through 1.10.0 and marks
+coverage. The current guide covers features introduced through 1.23.0 and marks
 experimental device support. It does not claim to document every app feature.
-The coverage review includes extraction profiles and live guides, portafilter
+The coverage review includes repeat purchases, freezing reminders, blends, pour
+alerts, equipment presets, water recipes, Belka Portal, data corrections,
+Drive photo references, extraction profiles and live guides, portafilter
 tares, photo overlays, yearly recap cards, scale and printer additions, machine
 imports, catalog search and recovery workflows.
 
