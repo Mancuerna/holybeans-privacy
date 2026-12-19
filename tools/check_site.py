@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Check local links, anchors, semantics and bilingual guide completeness."""
 import json
+from xml.etree import ElementTree
 from html.parser import HTMLParser
 from pathlib import Path
 from urllib.parse import unquote, urljoin, urlsplit
@@ -12,7 +13,7 @@ class Page(HTMLParser):
     def __init__(self,path):
         super().__init__(convert_charrefs=True)
         self.path=path
-        self.ids=[]; self.links=[]; self.resources=[]; self.headings=[]; self.lang=None
+        self.images=[]; self.icons=[]; self.ids=[]; self.links=[]; self.resources=[]; self.headings=[]; self.lang=None
         self.alternates={}; self.canonical=None; self.mains=0
         self.feed(path.read_text())
     def handle_starttag(self,tag,attrs):
@@ -22,6 +23,8 @@ class Page(HTMLParser):
         if tag=='main':self.mains+=1
         if tag in ('h1','h2','h3','h4','h5','h6'):self.headings.append(int(tag[1]))
         if tag=='a' and 'href' in a:self.links.append(a['href'])
+        if tag=='img':self.images.append(a)
+        if tag=='use':self.icons.append(a.get('href',''))
         if tag=='link':
             self.links.append(a.get('href',''))
             if a.get('rel')=='alternate':self.alternates[a.get('hreflang')]=a['href']
@@ -35,6 +38,9 @@ def route(path):
 def main():
     pages={p:Page(p) for p in ROOT.rglob('*.html') if not any(x.startswith('.') for x in p.relative_to(ROOT).parts)}
     errors=[]; links=0
+    icons = {'/media/icons.svg#' + symbol.attrib['id']
+             for symbol in ElementTree.parse(ROOT / 'media/icons.svg').getroot()}
+    used_screens = set()
     for path,p in pages.items():
         label=str(path.relative_to(ROOT))
         if len(p.ids)!=len(set(p.ids)):errors.append(label+': duplicate IDs')
@@ -51,6 +57,15 @@ def main():
             links+=1
             if not dest.is_file():errors.append(label+': broken link '+href)
             elif target.fragment and dest in pages and unquote(target.fragment) not in pages[dest].ids:errors.append(label+': missing anchor '+href)
+        for icon in p.icons:
+            if icon not in icons:errors.append(label+': missing icon '+icon)
+        for img in p.images:
+            src = img.get('src', '')
+            if 'alt' not in img or not src:errors.append(label+': missing image source or alt')
+            if src.endswith('.webp'):
+                used_screens.add(src)
+                if not img.get('alt','').strip() or not src.startswith('/media/'+p.lang+'/'):
+                    errors.append(label+': incorrect localized screenshot '+src)
         for resource in p.resources:
             if urlsplit(resource).netloc:errors.append(label+': unexpected external resource '+resource)
         if '/docs/' in route(path):
@@ -60,6 +75,12 @@ def main():
     chapters=json.loads((ROOT/'_guide/chapters.json').read_text())
     for c in chapters:
         if [s['id'] for s in c['es']['sections']]!=[s['id'] for s in c['en']['sections']]:errors.append(c['slug']+': different translated sections')
+        for es, en in zip(c['es']['sections'], c['en']['sections']):
+            if es.get('screen') != en.get('screen'):
+                errors.append(c['slug']+': different screenshots for '+es['id'])
+    for asset in (ROOT / 'media').rglob('*.webp'):
+        if '/' + asset.relative_to(ROOT).as_posix() not in used_screens:
+            errors.append('Unused screenshot: '+str(asset))
     if errors:raise SystemExit('\n'.join(errors))
     print(f'{len(pages)} pages, {links} local links/resources and all anchors valid; ES/EN chapters aligned.')
 

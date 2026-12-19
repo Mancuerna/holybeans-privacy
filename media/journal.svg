@@ -1,0 +1,54 @@
+<svg viewBox="0 0 510 350" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+  <defs>
+    <pattern id="dots" width="6" height="6" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1" fill="#aa6235" opacity=".45"/></pattern>
+    <g id="bean">
+      <ellipse rx="19" ry="13" fill="#774129"/>
+      <path d="M-17 1Q-9 7 0 0T17-1" fill="none" stroke="#f6c884" stroke-width="2.4"/>
+    </g>
+    <g id="leaf" fill="#436451">
+      <path d="M0 0Q-10-47 35-58Q53-59 70-68C62-19 48 5 0 0Z"/>
+      <path d="M1 0Q30-19 58-54M24-17L25-40M36-28L51-31" fill="none" stroke="#edf0ca" stroke-width="2"/>
+    </g>
+    <path id="star" d="M0-17Q2-2 12 0Q2 2 0 17Q-2 2-12 0Q-2-2 0-17Z" fill="#eba032" stroke="none"/>
+  </defs>
+  <circle fill="#fbe6bf" cx="252" cy="169" r="147"/>
+  <circle fill="url(#dots)" cx="260" cy="172" r="146"/>
+  <g stroke="#412418" stroke-width="3.3" stroke-linecap="round" stroke-linejoin="round">
+    <use xlink:href="#leaf" transform="translate(386 148) rotate(12)"/>
+    <use xlink:href="#leaf" transform="translate(385 141) rotate(-35) scale(.8)"/>
+    <use xlink:href="#leaf" transform="translate(389 148) rotate(64) scale(.8)"/>
+    <g fill="#e46736"><circle cx="401" cy="132" r="15"/><circle cx="426" cy="143" r="14"/><circle cx="406" cy="158" r="14"/></g>
+    <path stroke="#fff1d3" d="M393 130l3-4m23 17 2-4m-20 17 2-3"/>
+    <g transform="rotate(-13 298 238)">
+      <path fill="#412418" d="M159 178l93-31q34-9 60 8 15-22 46-22l98 1-28 141-100 5q-16 0-32 16l-20 3q-10-14-36-11l-108 15Z"/>
+      <path fill="#f8cc88" d="M154 163l157-15 135-22-25 139q-105-3-135 24-29-21-150 2Z"/>
+      <path fill="#fffae9" d="M162 153q103-37 149-5 34-40 133-33l-30 139q-95-6-128 35-21-41-141-13Z"/>
+      <path fill="none" d="M311 148l-25 138M143 284q100-19 129-3m29-2q24-21 117-18"/>
+      <path fill="#d45427" d="M369 256l-12 50 21-15 11 15 9-51Z"/>
+      <path stroke="#b48b6a" stroke-width="2.5" d="M336 156q30-14 78-14m-82 30q26-12 77-13m-81 29q24-11 60-12m-64 39q19-10 73-12m-76 28q22-10 62-11"/>
+      <path stroke="#b75028" fill="none" d="M332 199q29-10 64-11"/>
+    </g>
+    <ellipse cx="176" cy="241" rx="131" ry="37" fill="#d97442"/>
+    <ellipse cx="176" cy="235" rx="131" ry="35" fill="#fff5df"/>
+    <ellipse cx="176" cy="235" rx="107" ry="24" fill="#f6cf91" stroke-width="2"/>
+    <path fill="#412418" d="M113 235q36 28 136 5 13-7-8-10Z"/>
+    <path fill="#db592b" fill-rule="evenodd" d="M104 139C16 105 13 216 110 210ZM93 158C46 136 48 192 99 191Z"/>
+    <path fill="#ed7138" d="M77 130C82 210 106 244 171 244C234 244 263 208 269 130Z"/>
+    <path fill="#b74520" stroke="none" d="M81 148q12 106 118 91-78 3-97-86Z"/>
+    <path fill="none" stroke="#ffce87" stroke-width="6" d="M249 165q-4 17-11 26m-8 12-4 4"/>
+    <ellipse cx="173" cy="129" rx="96" ry="31" fill="#fff9e6"/>
+    <ellipse cx="173" cy="133" rx="84" ry="21" fill="#65311d"/>
+    <path fill="#ffe5ae" stroke="none" d="M175 149q-61-20-32-26 15-3 30 7 11-11 30-7 27 5-28 26"/>
+    <path stroke="#fff4d8" stroke-width="5" fill="none" d="M111 140q-10-7 1-10"/>
+    <path stroke-width="4" fill="none" d="M149 99c-29-32 29-34 7-63m31 66c-22-19 19-25 7-44"/>
+    <ellipse cx="178" cy="35" rx="57" ry="11" fill="none" stroke-width="9"/>
+    <ellipse cx="178" cy="35" rx="57" ry="11" fill="none" stroke="#ffbb34" stroke-width="4"/>
+    <use xlink:href="#bean" transform="translate(74 287) rotate(35)"/>
+    <use xlink:href="#bean" transform="translate(119 310) rotate(-29) scale(.82)"/>
+    <use xlink:href="#bean" transform="translate(323 68) rotate(-45)"/>
+    <use xlink:href="#star" transform="translate(265 76) scale(1.3)"/>
+    <use xlink:href="#star" transform="translate(64 83)"/>
+    <use xlink:href="#star" transform="translate(467 248)"/>
+    <path d="M77 35l18 13m-3-30 13 18M260 23l-12 12M31 203l-13 6m25 5-9 9" fill="none"/>
+  </g>
+</svg>

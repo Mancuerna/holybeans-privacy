@@ -1,9 +1,5 @@
 #!/usr/bin/env python3
-"""Render the bilingual guide with the Python standard library.
-
-Run from any directory. Use --check to verify committed HTML is up to date.
-Source HTML fragments are trusted, maintainer-authored content in _guide/.
-"""
+"""Build the English and Spanish guides from trusted, author-written fragments."""
 import argparse
 import json
 from html import escape
@@ -13,84 +9,157 @@ ROOT = Path(__file__).resolve().parents[1]
 ORIGIN = 'https://holybeans.jacortes.me'
 CHAPTERS = json.loads((ROOT / '_guide/chapters.json').read_text())
 TEXT = {
-    'es': dict(guide='Guía de usuario', home='Inicio', privacy='Privacidad', terms='Condiciones',
-        other='English', skip='Ir al contenido', nav='Navegación principal', chapters='Capítulos de la guía',
-        menu='Explorar la guía', contents='En esta página', updated='Revisado el 6 de diciembre de 2026',
+    'es': dict(
+        guide='Guía de usuario', navguide='Guía', home='Inicio', privacy='Privacidad', terms='Condiciones',
+        other='English', skip='Ir al contenido', nav='Navegación principal', chapters='Capítulos',
+        menu='Explorar la guía', contents='En esta página', updated='Revisado el 19 de diciembre de 2026',
         prev='Anterior', next='Siguiente', top='Volver arriba', index='Todos los capítulos',
-        description='Aprende a registrar cafés y preparaciones, organizar tus existencias y conservar tu diario.',
-        intro='Desde tu primera taza hasta las copias de seguridad. Elige lo que quieres hacer y sigue los pasos con la app a mano.',
-        start='Empieza por tu primera preparación',
-        version='Esta edición cubre funciones incorporadas hasta HolyBeans 1.27.0. La disponibilidad y los nombres pueden variar en versiones anteriores. Las conexiones experimentales se indican en su capítulo.',
-        recent='Novedades que puedes probar',
-        recentlinks=[('equipment/#base-profiles', 'Adapta un perfil base'),
-            ('brewing/#smart-sync', 'Interpreta Smart Sync'),
-            ('beans/#share-coffees', 'Comparte varios cafés'),
-            ('equipment/#water', 'Prepara agua con una receta'),
-            ('statistics/#year', 'Consulta tu año en café')],
-        help='¿Algo no funciona?', helptext='Comprueba filtros, conexiones y copias antes de modificar tus datos.',
-        helplink='Busca el síntoma y cómo resolverlo',
-        exampletitle='Una dosis, un registro', exampletext='Ejemplo ficticio: tienes 250 g disponibles y guardas una preparación de 15 g. Quedan 235 g. Archivar esa preparación conserva el consumo.',
-        examplelink='Entiende tus existencias'),
-    'en': dict(guide='User guide', home='Home', privacy='Privacy', terms='Terms',
-        other='Español', skip='Skip to content', nav='Main navigation', chapters='Guide chapters',
-        menu='Explore the guide', contents='On this page', updated='Reviewed December 6, 2026',
+        intro='Aprende a registrar una taza, ajustar la molienda y repetir tu mejor receta.',
+        start='Mi primera preparación', chapter='Capítulo', explore='¿Qué quieres hacer?',
+        version='Hasta HolyBeans 1.43.1. Las funciones pueden variar según tu versión. Capturas de un diario ficticio en un Samsung Galaxy A53.',
+        zoom='Ampliar captura', sections='Ver temas', jump='Capítulos',
+        shortcuts=[('beans/#link', 'Importar un café'), ('equipment/#scale', 'Conectar una báscula'),
+                   ('statistics/#caffeine', 'Simular otro café'), ('backups/#restore', 'Cambiar de móvil')],
+    ),
+    'en': dict(
+        guide='User guide', navguide='User guide', home='Home', privacy='Privacy', terms='Terms',
+        other='Español', skip='Skip to content', nav='Main navigation', chapters='Chapters',
+        menu='Explore the guide', contents='On this page', updated='Reviewed 19 December 2026',
         prev='Previous', next='Next', top='Back to top', index='All chapters',
-        description='Learn to record coffees and brews, organize your stock and keep your journal safe.',
-        intro='From your first cup to your backups. Choose what you want to do and follow the steps with the app at hand.',
-        start='Start with your first brew',
-        version='This edition covers features introduced through HolyBeans 1.27.0. Availability and labels may differ in earlier versions. Experimental connections are identified in their chapters.',
-        recent='New things to try',
-        recentlinks=[('equipment/#base-profiles', 'Adapt a base profile'),
-            ('brewing/#smart-sync', 'Read the Smart Sync offset'),
-            ('beans/#share-coffees', 'Share several coffees'),
-            ('equipment/#water', 'Make water from a recipe'),
-            ('statistics/#year', 'Explore your coffee year')],
-        help='Something not working?', helptext='Check filters, connections and backups before changing your data.',
-        helplink='Find the symptom and how to resolve it',
-        exampletitle='One dose, one record', exampletext='Fictional example: you have 250 g available and save a 15 g brew. You have 235 g left. Archiving that brew preserves its consumption.',
-        examplelink='Understand your stock'),
+        intro='Learn to log a cup, fine-tune your grind and repeat your favourite recipe.',
+        start='My first brew', chapter='Chapter', explore='What would you like to do?',
+        version='Through HolyBeans 1.43.1. Features may vary by version. Screenshots from a fictional journal on a Samsung Galaxy A53.',
+        zoom='Enlarge screenshot', sections='Show topics', jump='Chapters',
+        shortcuts=[('beans/#link', 'Import a coffee'), ('equipment/#scale', 'Connect a scale'),
+                   ('statistics/#caffeine', 'Simulate another coffee'), ('backups/#restore', 'Move to a new phone')],
+    ),
 }
+
 
 def guide_url(lang, slug=''):
     return ('/es' if lang == 'es' else '') + '/docs/' + (slug + '/' if slug else '')
 
+
 def link(url, label, current=False):
-    return f'<a href="{url}"' + (' aria-current="page"' if current else '') + f'>{escape(label)}</a>'
+    state = ' aria-current="page"' if current else ''
+    return f'<a href="{url}"{state}>{escape(label)}</a>'
+
+
+def icon(slug):
+    return (f'<svg class="icon" aria-hidden="true" width="32" height="32">'
+            f'<use href="/media/icons.svg#{slug}"></use></svg>')
+
+
+def index_page(lang):
+    t = TEXT[lang]
+    base = guide_url(lang)
+    shortcuts = ''.join(link(base + path, label) for path, label in t['shortcuts'])
+    cards = []
+    for chapter in CHAPTERS:
+        url = guide_url(lang, chapter['slug'])
+        content = chapter[lang]
+        topics = ''.join(f'<li>{link(url + "#" + s["id"], s["title"])}</li>'
+                         for s in content['sections'])
+        cards.append(f"""<section>
+          {icon(chapter['slug'])}
+          <div>
+            <h3>{link(url, content['title'])}</h3>
+            <p>{escape(content['description'])}</p>
+            <details><summary>{t['sections']}</summary><ul>{topics}</ul></details>
+          </div>
+        </section>""")
+    return f"""
+    <main id="content" tabindex="-1">
+      <header class="intro">
+        <div>
+          <p class="eyebrow">HolyBeans · Android</p>
+          <h1>{t['guide']}</h1>
+          <p class="subtitle">{t['intro']}</p>
+          <div class="actions">
+            <a class="button" href="{base}getting-started/">{t['start']} →</a>
+            <a href="#chapters">{t['jump']}</a>
+          </div>
+        </div>
+        <img src="/media/journal.svg" width="510" height="350" alt="">
+      </header>
+      <section id="chapters">
+        <h2>{t['explore']}</h2>
+        <div class="shortcuts">{shortcuts}</div>
+        <div class="directory">{''.join(cards)}</div>
+      </section>
+    </main>"""
+
+
+def render_section(lang, section, number):
+    shot = ''
+    if 'screen' in section:
+        url = f'/media/{lang}/{section["screen"]}.webp'
+        shot = f"""
+        <figure>
+          <a href="{url}">
+            <img loading="lazy" src="{url}" width="768" height="1707" alt="{escape(section['alt'])}">
+            <span>{TEXT[lang]['zoom']} ↗</span>
+          </a>
+        </figure>"""
+    return f"""
+      <section id="{section['id']}">
+        <div>
+          <h2><span>{number:02}</span> {escape(section['title'])}</h2>
+          {section['body']}
+        </div>{shot}
+      </section>"""
+
+
+def chapter_page(lang, chapter):
+    t = TEXT[lang]
+    content = chapter[lang]
+    i = CHAPTERS.index(chapter)
+    links = [link(guide_url(lang), t['index'])]
+    links.extend(link(guide_url(lang, c['slug']), c[lang]['title'], c == chapter)
+                 for c in CHAPTERS)
+    navigation = '<ul>' + ''.join(f'<li>{item}</li>' for item in links) + '</ul>'
+    topics = ''.join(f'<li>{link("#" + s["id"], s["title"])}</li>' for s in content['sections'])
+    sections = ''.join(render_section(lang, s, n) for n, s in enumerate(content['sections'], 1))
+    adjacent = ''
+    for label, pos in [(t['prev'], i - 1), (t['next'], i + 1)]:
+        item = links[pos + 1] if 0 <= pos < len(CHAPTERS) else links[0]
+        adjacent += f'<div><span class="eyebrow">{label}</span>{item}</div>'
+    return f"""
+    <details class="mobile-menu"><summary>{t['menu']}</summary>{navigation}</details>
+    <div class="layout">
+      <aside class="sidebar">
+        <nav aria-label="{t['chapters']}">{navigation}</nav>
+      </aside>
+      <main id="content" tabindex="-1">
+        <header class="chapter-heading">
+          <p class="eyebrow">{t['chapter']} {i+1:02} / {len(CHAPTERS):02}</p>
+          <h1>{escape(content['title'])}</h1>
+          <p class="subtitle">{escape(content['description'])}</p>
+          <nav class="contents" aria-label="{t['contents']}">
+            <strong>{t['contents']}</strong><ul>{topics}</ul>
+          </nav>
+        </header>
+{sections}
+        <nav class="pagination" aria-label="{t['chapters']}">{adjacent}</nav>
+      </main>
+    </div>"""
+
 
 def render(lang, chapter=None):
-    t=TEXT[lang]
-    slug=chapter['slug'] if chapter else ''
-    content=chapter[lang] if chapter else dict(title=t['guide'],description=t['description'])
-    prefix='/es' if lang=='es' else ''
-    other='en' if lang=='es' else 'es'
-    url=guide_url(lang,slug)
-    navigation='\n'.join('<li>'+link(guide_url(lang,p['slug']),p[lang]['title'],p['slug']==slug)+'</li>' for p in CHAPTERS)
-    navigation='<ul><li>'+link(guide_url(lang),t['index'],not slug)+'</li>'+navigation+'</ul>'
-    if chapter:
-        sections=content['sections']
-        toc='<nav class="page-contents" aria-label="'+t['contents']+'"><p>'+t['contents']+'</p><ul>'+''.join('<li>'+link('#'+s['id'],s['title'])+'</li>' for s in sections)+'</ul></nav>'
-        body=toc+'\n'+ '\n'.join(f'<section id="{s["id"]}"><h2>{escape(s["title"])}</h2>{s["body"]}</section>' for s in sections)
-        i=CHAPTERS.index(chapter)
-        previous=CHAPTERS[i-1] if i else None
-        following=CHAPTERS[i+1] if i+1<len(CHAPTERS) else None
-        body+='<nav class="chapter-pagination" aria-label="'+t['chapters']+'">'
-        body+='<div><span>'+t['prev']+'</span>'+link(guide_url(lang,previous['slug'] if previous else ''),previous[lang]['title'] if previous else t['index'])+'</div>'
-        if following:
-            body+='<div><span>'+t['next']+'</span>'+link(guide_url(lang,following['slug']),following[lang]['title'])+'</div>'
-        body+='</nav>'
-    else:
-        body='<p class="guide-start">'+link(guide_url(lang,'getting-started'),t['start'])+'</p>'
-        body+='<section class="guide-updates" aria-labelledby="guide-updates-title"><h2 id="guide-updates-title">'+t['recent']+'</h2><ul>'+''.join('<li>'+link(guide_url(lang)+target,label)+'</li>' for target,label in t['recentlinks'])+'</ul></section>'
-        body+='<div class="guide-chapters">'+''.join('<section><h2>'+link(guide_url(lang,p['slug']),p[lang]['title'])+'</h2><p>'+escape(p[lang]['description'])+'</p></section>' for p in CHAPTERS)+'</div>'
-        body+='<section class="worked-example"><h2>'+t['exampletitle']+'</h2><p>'+t['exampletext']+'</p><p>'+link(guide_url(lang,'beans'),t['examplelink'])+'</p></section>'
-        body+='<section><h2>'+t['help']+'</h2><p>'+t['helptext']+'</p><p>'+link(guide_url(lang,'troubleshooting'),t['helplink'])+'</p></section>'
+    t = TEXT[lang]
+    slug = chapter['slug'] if chapter else ''
+    content = chapter[lang] if chapter else dict(title=t['guide'], description=t['intro'])
+    prefix = '/es' if lang == 'es' else ''
+    other = 'en' if lang == 'es' else 'es'
+    url = guide_url(lang, slug)
+    body = chapter_page(lang, chapter) if chapter else index_page(lang)
     return f'''<!doctype html>
 <html lang="{lang}">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="light">
-  <meta name="theme-color" content="#f7f2ec">
+  <meta name="theme-color" content="#fffbf3">
   <meta name="referrer" content="strict-origin-when-cross-origin">
   <title>{escape(content['title'])} · HolyBeans</title>
   <meta name="description" content="{escape(content['description'],quote=True)}">
@@ -105,24 +174,16 @@ def render(lang, chapter=None):
   <div class="wrap">
     <header class="site-header">
       <a class="brand" href="{prefix}/home/"><span class="bean" aria-hidden="true"><span class="halo"></span></span>HolyBeans</a>
-      <nav aria-label="{t['nav']}">{link(prefix+'/home/',t['home'])}{link(guide_url(lang),t['guide'],not slug)}{link(prefix+'/',t['privacy'])}{link(prefix+'/terms/',t['terms'])}<a href="{guide_url(other,slug)}" lang="{other}" hreflang="{other}">{t['other']}</a></nav>
+      <nav aria-label="{t['nav']}">{link(prefix+'/home/',t['home'])}{link(guide_url(lang),t['navguide'],True)}{link(prefix+'/',t['privacy'])}{link(prefix+'/terms/',t['terms'])}<a href="{guide_url(other,slug)}" lang="{other}" hreflang="{other}">{t['other']}</a></nav>
     </header>
-    <details class="mobile-guide-menu"><summary>{t['menu']}</summary><nav aria-label="{t['chapters']}">{navigation}</nav></details>
-    <div class="guide-layout">
-      <aside class="guide-sidebar"><nav aria-label="{t['chapters']}"><p>{t['guide']}</p>{navigation}</nav></aside>
-      <main id="content" tabindex="-1">
-        <article>
-          <header class="guide-heading"><h1>{escape(content['title'])}</h1><p class="lead">{escape(content['description'] if chapter else t['intro'])}</p></header>
-          {body}
-          <div class="guide-edition"><p>{t['updated']}</p><p>{t['version']}</p><a href="#top">{t['top']}</a></div>
-        </article>
-      </main>
-    </div>
+{body}
+    <div class="edition"><p>{t['updated']} · {t['version']}</p><a href="#top">{t['top']} ↑</a></div>
     <footer><p>© 2026 HolyBeans · CaffeinatedDev</p><p>{link(prefix+'/home/',t['home'])} · {link(guide_url(lang),t['guide'])} · {link(prefix+'/',t['privacy'])} · {link(prefix+'/terms/',t['terms'])}</p></footer>
   </div>
 </body>
 </html>
 '''
+
 
 def main():
     parser=argparse.ArgumentParser(description=__doc__)

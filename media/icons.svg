@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg">
+  <symbol id="getting-started" viewBox="0 0 32 32"><path d="M4 13h20v6a9 9 0 0 1-9 9h-2a9 9 0 0 1-9-9zm20 1h2a4 4 0 0 1 0 8h-2M11 9c-4-4 3-4 0-7m7 7c-4-4 3-4 0-7"/></symbol>
+  <symbol id="beans" viewBox="0 0 32 32"><ellipse cx="16" cy="16" rx="10" ry="14" transform="rotate(40 16 16)"/><path d="M7 26c-2-12 20-8 18-20"/></symbol>
+  <symbol id="brewing" viewBox="0 0 32 32"><path d="M3 5h24L17 19h-5ZM26 7q9 5-6 8M7 20h15M15 22v1M6 24l-2 5h22l-2-5M9 10l5 8M16 10l-1 8"/></symbol>
+  <symbol id="equipment" viewBox="0 0 32 32"><path d="M5 4h22v24H5zM5 13h22M9 24h14M11 13v4h9v-4m0 3h10M15 17v3M10 8v1m4-1v1m7-1v1"/></symbol>
+  <symbol id="tasting" viewBox="0 0 32 32"><path d="M3 16h26q-1 12-13 12T3 16zm6 4q1 3 4 3m6-11 9-9M5 12q-1-8 12-7"/></symbol>
+  <symbol id="cafes" viewBox="0 0 32 32"><path d="M6 14v14h20V14M6 4h20l3 7a3 3 0 0 1-6.5 0 3 3 0 0 1-6.5 0 3 3 0 0 1-6.5 0A3 3 0 0 1 3 11ZM10 28v-9h6v9m4-9h2"/></symbol>
+  <symbol id="statistics" viewBox="0 0 32 32"><path d="M4 27h24M7 22v-6h4v6m3 0V6h4v16m3 0V11h4v11"/></symbol>
+  <symbol id="backups" viewBox="0 0 32 32"><path d="M9 23a6 6 0 0 1-1-12 9 9 0 0 1 18 2 5 5 0 0 1-2 10M16 28V15m-4 4 4-4 4 4"/></symbol>
+  <symbol id="labels" viewBox="0 0 32 32"><path d="M4 4h12l13 13-12 12L4 16Z"/><circle cx="11" cy="11" r="2"/></symbol>
+  <symbol id="troubleshooting" viewBox="0 0 32 32"><circle cx="16" cy="16" r="13"/><path d="M12 12a4 4 0 1 1 6 3.5q-2 1-2 3.5m0 4v.5"/></symbol>
+</svg>
