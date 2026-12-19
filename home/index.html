@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="light">
-  <meta name="theme-color" content="#f7f2ec">
+  <meta name="theme-color" content="#fffbf3">
   <meta name="referrer" content="strict-origin-when-cross-origin">
   <title>HolyBeans — Your coffee, brew by brew.</title>
   <meta name="description" content="A coffee journal for Android. Record what you brew, discover what you enjoy and make it again.">
@@ -12,30 +12,40 @@
   <link rel="alternate" hreflang="es" href="https://holybeans.jacortes.me/es/home/">
   <link rel="stylesheet" href="../styles.css">
 </head>
-<body>
+<body id="top">
   <a class="skip" href="#content">Skip to content</a>
   <div class="wrap">
     <header class="site-header">
       <a class="brand" href="./"><span class="bean" aria-hidden="true"><span class="halo"></span></span>HolyBeans</a>
-      <nav aria-label="Main navigation"><a href="./">Home</a><a href="/docs/">User guide</a><a href="../">Privacy</a><a href="../terms/">Terms</a><a href="../es/home/" lang="es" hreflang="es">Español</a></nav>
+      <nav aria-label="Main navigation"><a aria-current="page" href="./">Home</a><a href="/docs/">User guide</a><a href="../">Privacy</a><a href="../terms/">Terms</a><a href="../es/home/" lang="es" hreflang="es">Español</a></nav>
     </header>
-    <main id="content">
+    <main id="content" tabindex="-1">
       <div class="intro hero">
-        <h1>Your coffee, brew by brew.</h1>
-        <p class="subtitle">A coffee journal for Android. Record what you brew, discover what you enjoy and make it again.</p>
-        <a class="button" href="https://play.google.com/store/apps/details?id=com.caffeinateddev.holybeans">View on Google Play</a>
-        <p class="home-guide-link"><a href="/docs/">Learn to use HolyBeans</a></p>
+        <div>
+          <p class="eyebrow">Coffee journal for Android</p>
+          <h1>Your coffee, <em>brew by brew.</em></h1>
+          <p class="subtitle">Record your grind, time and what you loved about each cup. When you want to make it again, the recipe is right there.</p>
+          <div class="actions">
+            <a class="button" href="https://play.google.com/store/apps/details?id=com.caffeinateddev.holybeans">View on Google Play</a>
+            <a href="/docs/">Explore the guide →</a>
+          </div>
+        </div>
+        <div class="phones">
+          <img src="/media/en/beans.webp" width="768" height="1707" alt="Your beans and the weight left in each bag">
+          <img src="/media/en/history.webp" width="768" height="1707" alt="Brew history with dose, ratio and rating">
+        </div>
       </div>
-      <div class="features"><section class="feature"><h2>Your collection</h2>
+      <div class="features"><section class="feature"><h2><a href="/docs/beans/">Your collection →</a></h2>
         <p>Organize beans, lots, stock and frozen portions.</p>
         </section>
-        <section class="feature"><h2>Your brews</h2>
+        <section class="feature"><h2><a href="/docs/getting-started/">Your brews →</a></h2>
         <p>Keep recipes, grind settings, times, weights, photos and tasting notes.</p>
         </section>
-        <section class="feature"><h2>Your next cup</h2>
+        <section class="feature"><h2><a href="/docs/brewing/#repeat">Your next cup →</a></h2>
         <p>Compare results, repeat your favourite recipes and share stories from your coffee year.</p>
         </section>
-        </div><section class="card"><h2>Local by default. Drive when you choose.</h2>
+        </div>
+      <section class="card privacy"><h2>Local by default. Drive when you choose.</h2>
         <p>Use HolyBeans without creating an account. Your journal is stored on your device, and you can export your own backups.</p>
         <p>If you enable Google Drive, HolyBeans requests access only to its private app data storage to back up your journal and its photo references. To move the image files to another phone, export a ZIP with photos. Each device keeps its own backups; recovering one requires selecting and restoring it. It cannot access your other Drive documents. Connecting is optional and can be disabled in Settings.</p>
         <p>Read what is stored and how to delete it in our <a href="../">Privacy</a>.</p>
@@ -44,12 +54,11 @@
         <p>Create flow and pressure profiles, edit their points and follow the reference alongside live readings. Save portafilter tares to weigh your dose and share photos with brew details and charts.</p>
         <p><a href="/docs/equipment/#profiles">Create your first profile</a> · <a href="/docs/brewing/#share">Prepare a photo to share</a></p>
         </section>
-        <section class="card"><h2>Connect your coffee equipment</h2>
+        <section class="card"><h2><a href="/docs/equipment/#scale">Connect your coffee equipment</a></h2>
         <p>Record readings and curves from compatible equipment, use water tools and compare your brews. Availability depends on your device and its compatibility with HolyBeans.</p>
         </section>
-        <section class="card"><section><h2>Contact</h2>
+        <section class="card"><h2>Contact</h2>
         <p>HolyBeans is an application by CaffeinatedDev. For support or privacy questions: <a href="mailto:corteshxn@gmail.com">corteshxn@gmail.com</a>.</p>
-        </section>
         </section>
     </main>
     <footer><p>© 2026 HolyBeans · CaffeinatedDev</p>

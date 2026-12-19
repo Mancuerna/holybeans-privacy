@@ -49,16 +49,21 @@ public URL serves the committed content after the Pages deployment completes.
 
 ## Content and privacy
 
-Static HTML and local CSS; no JavaScript, trackers, forms or external fonts.
+Static HTML, SVG, WebP and local CSS. No JavaScript, trackers, forms or external fonts.
 The public identity is CaffeinatedDev and the existing approved support email.
 Never add personal addresses, phone numbers, private journal data, photos,
 credentials, diagnostics or device identifiers. Examples are explicitly
-fictional. This edition contains no app screenshots; future screenshots must
-come from an isolated demonstration journal and be reviewed before publication.
+fictional. The 41 screenshot pairs in `media/{es,en}/` were rendered by the Android app
+on a Samsung Galaxy A53 with reduced motion and a separate, fictional journal.
+Only the app surface was captured. Review both languages for private information
+before publishing replacements. Use the same WebP basename in both folders
+(768 × 1707), set `screen` to that basename without the extension in the two
+matching sections and provide localized `alt` text. The guide links each
+thumbnail to its full-size image.
 
 Document app behavior and actual control labels; do not copy internal handoffs
 or another application's prose. Update the edition note when changing feature
-coverage. The current guide covers features introduced through 1.27.0 and marks
+coverage. The current guide covers features introduced through 1.43.1 and marks
 experimental device support. It does not claim to document every app feature.
 The coverage review includes repeat purchases, freezing reminders, blends, pour
 alerts, equipment presets, water recipes, Belka Portal, data corrections,
@@ -80,16 +85,3 @@ compatibility limits and index shortcuts together, then regenerate HTML and run
 the checks above. Keep the edition version and review date in
 `tools/build_guide.py` current only after reviewing that coverage. A guide edition
 does not establish whether a release is available to every Google Play user.
-
-## Design review
-
-The guide extends the existing brand in Impeccable's Read mode: clear hierarchy,
-comfortable prose width, task-oriented sections, native mobile disclosure and
-no decorative motion. It requires no Impeccable runtime on the published site.
-
-Reviewed with the official Impeccable 4.8.0 skill and mechanical detector. The
-source scan flagged decorative top borders on the existing homepage; removed.
-It also inferred black text on the guide's primary link in normal/hover states;
-rendered colors are checked independently because that inference does not match
-the browser. Record automated checks separately from visual judgment; a detector
-finding dismissed with evidence is not a zero-finding detector run.

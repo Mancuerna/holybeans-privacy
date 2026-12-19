@@ -33,5 +33,4 @@ and warm neutral surfaces. Plain, practical wording using the app's labels.
 ## Evidence on Hand
 
 Existing public pages and app UI/source reviewed for behavior. The public guide
-uses original prose and explicitly illustrative examples. No app screenshots
-are included in this first edition.
+uses original prose and explicitly illustrative examples. Screenshots use an isolated demonstration journal on a Galaxy A53.
